@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Volatil Mixology — Cocktail Artistry</title>
+  <title>Volatil Mixology — Art de la Mixologie</title>
   <!-- No external fonts - using Times New Roman -->
   <style>
     :root {
@@ -276,56 +276,65 @@
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 3px;
-      max-width: 1400px;
+      gap: 12px;
+      max-width: 1300px;
       margin: 0 auto;
     }
 
     .gallery-item {
       position: relative;
-      aspect-ratio: 3/4;
+      aspect-ratio: 4/5;
       overflow: hidden;
       cursor: pointer;
       background: #0a0a0a;
+      border: 1px solid rgba(201,168,76,0.06);
+      transition: border-color 0.3s ease;
     }
 
-    .gallery-item:nth-child(1) { grid-row: span 2; }
-    .gallery-item:nth-child(5) { grid-column: span 2; aspect-ratio: 16/9; }
-    .gallery-item:nth-child(9) { grid-row: span 2; }
+    .gallery-item:hover {
+      border-color: rgba(201,168,76,0.25);
+    }
+
+    /* Clean uniform grid — no spanning, all equal */
+    .gallery-item:nth-child(1) { grid-row: unset; }
+    .gallery-item:nth-child(5) { grid-column: unset; aspect-ratio: 4/5; }
+    .gallery-item:nth-child(9) { grid-row: unset; }
 
     .gallery-item img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: brightness(0.75) saturate(0.9);
+      object-position: center center;
+      filter: brightness(0.8) saturate(0.95);
       transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94),
                   filter 0.5s ease;
     }
 
     .gallery-item:hover img {
-      transform: scale(1.06);
-      filter: brightness(0.9) saturate(1.1);
+      transform: scale(1.04);
+      filter: brightness(0.95) saturate(1.1);
     }
 
     .gallery-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 50%);
+      background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 40%, transparent 65%);
       opacity: 0;
       transition: opacity 0.4s ease;
       display: flex;
       align-items: flex-end;
-      padding: 28px;
+      padding: 24px 20px;
     }
 
     .gallery-item:hover .gallery-overlay { opacity: 1; }
 
     .gallery-label {
       font-family: 'Times New Roman', Times, serif;
-      font-size: 1.3rem;
+      font-size: 1.1rem;
       font-style: italic;
       color: var(--gold-pale);
       font-weight: 300;
+      line-height: 1.3;
     }
 
     .gallery-num {
@@ -363,7 +372,7 @@
       border: 1px solid rgba(201,168,76,0.15);
     }
 
-    .lightbox-close {
+    .lightbox-fermer {
       position: absolute;
       top: -50px; right: 0;
       background: none;
@@ -543,52 +552,7 @@
       min-width: 60px;
     }
 
-    .qr-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .qr-frame {
-      width: 220px;
-      height: 220px;
-      border: 1px solid rgba(201,168,76,0.25);
-      padding: 20px;
-      background: var(--card);
-      position: relative;
-    }
-
-    .qr-frame::before, .qr-frame::after {
-      content: '';
-      position: absolute;
-      width: 20px; height: 20px;
-    }
-
-    .qr-frame::before {
-      top: -1px; left: -1px;
-      border-top: 2px solid var(--gold);
-      border-left: 2px solid var(--gold);
-    }
-
-    .qr-frame::after {
-      bottom: -1px; right: -1px;
-      border-bottom: 2px solid var(--gold);
-      border-right: 2px solid var(--gold);
-    }
-
-    .qr-code {
-      width: 100%;
-      height: 100%;
-    }
-
-    .qr-label {
-      font-size: 9px;
-      letter-spacing: 0.4em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      text-align: center;
-    }
+    
 
     /* ── FOOTER ── */
     footer {
@@ -675,19 +639,20 @@
     }
 
     /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    }
+
     @media (max-width: 900px) {
       .about { grid-template-columns: 1fr; gap: 50px; }
       .spec-grid { grid-template-columns: repeat(2, 1fr); }
       .contact { grid-template-columns: 1fr; gap: 50px; }
-      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-      .gallery-item:nth-child(1),
-      .gallery-item:nth-child(9) { grid-row: span 1; }
-      .gallery-item:nth-child(5) { grid-column: span 1; aspect-ratio: 3/4; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
     }
 
     @media (max-width: 600px) {
       .nav-links { display: none; }
-      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
       .spec-grid { grid-template-columns: 1fr 1fr; }
       .about-stats { grid-template-columns: 1fr 1fr; }
     }
@@ -704,9 +669,9 @@
 <nav>
   <a href="#" class="nav-brand">Volatil Mixology</a>
   <ul class="nav-links">
-    <li><a href="#gallery">Work</a></li>
-    <li><a href="#philosophy">Philosophy</a></li>
-    <li><a href="#specialties">Specialties</a></li>
+    <li><a href="#gallery">Réalisations</a></li>
+    <li><a href="#philosophy">Philosophie</a></li>
+    <li><a href="#specialties">Spécialités</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
@@ -715,12 +680,12 @@
 <section class="hero">
   <div class="hero-bg"></div>
   <div class="hero-line"></div>
-  <p class="hero-eyebrow">Cocktail Artistry & Bar Culture</p>
+  <p class="hero-eyebrow">Art de la Mixologie & Bar Culture</p>
   <h1 class="hero-title">Volatil<br><em>Mixology</em></h1>
-  <p class="hero-subtitle">Every glass tells a story</p>
+  <p class="hero-subtitle">Chaque verre raconte une histoire</p>
   <div class="hero-scroll">
     <div class="scroll-line"></div>
-    <span>Scroll</span>
+    <span>Défiler</span>
   </div>
 </section>
 
@@ -857,11 +822,55 @@
 
 <div class="divider"></div>
 
+<!-- ABOUT -->
+<section style="padding: 100px 5vw;">
+  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;">
+
+    <div class="reveal">
+      <span style="font-size:9px;letter-spacing:0.5em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:16px;">Étymologie &amp; Vision</span>
+      <h2 style="font-size:clamp(2rem,4vw,3.5rem);font-weight:300;line-height:1.15;margin-bottom:28px;color:var(--white);">
+        C'est quoi<br><em style="color:var(--gold-light);">VOLATIL ?</em>
+      </h2>
+      <p style="font-size:1.35rem;font-style:italic;color:var(--gold-pale);line-height:1.6;display:block;margin-bottom:20px;">
+        VOLATIL est dérivé du mot latin <em>[volatilis]</em>, qui signifie <strong style="font-style:normal;font-weight:400;color:var(--gold-light);">« éphémère ».</strong>
+      </p>
+      <p style="font-size:13px;line-height:2;color:var(--silver);letter-spacing:0.05em;margin-bottom:20px;">
+        Le nom suggère que les saveurs, éphémères qu'elles sont, atteignent l'éternité dans la bouche et la mémoire des consommateurs.
+      </p>
+      <p style="font-size:13px;line-height:2;color:var(--silver);letter-spacing:0.05em;">
+        Et ceux-ci seront transportés vers des expériences gustatives nouvelles et passionnantes.
+      </p>
+    </div>
+
+    <div class="about-stats reveal">
+      <div class="stat">
+        <span class="stat-num">22</span>
+        <span class="stat-label">Créations signature</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">7+</span>
+        <span class="stat-label">Années de métier</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">∞</span>
+        <span class="stat-label">Combinaisons de saveurs</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">01</span>
+        <span class="stat-label">Standard — l'excellence</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
 <!-- GALLERY -->
 <section class="gallery-section" id="gallery">
   <div class="section-header reveal">
     <span class="section-tag">Portfolio</span>
-    <h2 class="section-title">The <em>Work</em></h2>
+    <h2 class="section-title">The <em>Réalisations</em></h2>
     <div class="section-rule"></div>
   </div>
 
@@ -886,7 +895,7 @@
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox">
   <div class="lightbox-inner">
-    <button class="lightbox-close" onclick="closeLightbox()">✕ close</button>
+    <button class="lightbox-fermer" onclick="fermerLightbox()">✕ fermer</button>
     <button class="lightbox-nav lightbox-prev" onclick="lightboxNav(-1)">‹</button>
     <img class="lightbox-img" id="lightboxImg" src="" alt="" />
     <button class="lightbox-nav lightbox-next" onclick="lightboxNav(1)">›</button>
@@ -937,30 +946,30 @@
 <section class="specialties" id="specialties">
   <div class="section-header reveal">
     <span class="section-tag">Expertise</span>
-    <h2 class="section-title"><em>Specialties</em></h2>
+    <h2 class="section-title"><em>Spécialités</em></h2>
     <div class="section-rule"></div>
   </div>
 
   <div class="spec-grid">
     <div class="spec-card reveal">
       <span class="spec-icon">🍸</span>
-      <div class="spec-name">Classic Cocktails</div>
-      <p class="spec-desc">Timeless recipes elevated through premium spirits and impeccable technique</p>
+      <div class="spec-name">Cocktails Classiques</div>
+      <p class="spec-desc">Recettes intemporelles sublimées par des spiritueux premium et une technique irréprochable</p>
     </div>
     <div class="spec-card reveal">
       <span class="spec-icon">🌿</span>
-      <div class="spec-name">Botanical Infusions</div>
-      <p class="spec-desc">House-made syrups, bitters, and infusions that redefine depth of flavour</p>
+      <div class="spec-name">Infusions Botaniques</div>
+      <p class="spec-desc">Sirops maison, bitters et infusions qui redéfinissent la profondeur des saveurs</p>
     </div>
     <div class="spec-card reveal">
       <span class="spec-icon">🌑</span>
-      <div class="spec-name">Dark & Spirit-Forward</div>
-      <p class="spec-desc">Bold, contemplative pours for those who appreciate complexity and weight</p>
+      <div class="spec-name">Sombres & Spiritueux</div>
+      <p class="spec-desc">Des verres audacieux pour ceux qui apprécient la complexité et le caractère</p>
     </div>
     <div class="spec-card reveal">
       <span class="spec-icon">✨</span>
-      <div class="spec-name">Private Events</div>
-      <p class="spec-desc">Bespoke cocktail menus curated and served for your most important moments</p>
+      <div class="spec-name">Événements Privés</div>
+      <p class="spec-desc">Menus de cocktails sur mesure créés pour vos moments les plus importants</p>
     </div>
   </div>
 </section>
@@ -971,58 +980,49 @@
 <section id="contact" style="background: var(--deep); padding: 80px 5vw;">
   <div class="contact">
     <div class="contact-text reveal">
-      <h2>Let's create something<br><em>unforgettable</em></h2>
-      <p>Available for private events, collaborations, and bespoke cocktail experiences. Each engagement begins with a conversation about your vision.</p>
+      <h2>Créons quelque chose<br><em>d'inoubliable</em></h2>
+      <p>Disponible pour des événements privés, des collaborations et des expériences cocktail sur mesure. Chaque projet commence par une conversation autour de votre vision.</p>
       <div class="contact-detail">
         <div class="contact-row">
           <span>Email</span>
-          <span>craft@example.com</span>
+          <a href="mailto:volatilmixology@gmail.com" style="color:var(--silver);text-decoration:none;border-bottom:1px solid rgba(201,168,76,0.3);transition:color 0.3s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--silver)'">volatilmixology@gmail.com</a>
         </div>
         <div class="contact-row">
           <span>IG</span>
-          <span>@thebarcraft</span>
+          <a href="https://www.instagram.com/volatilmixology/" target="_blank" style="color:var(--silver);text-decoration:none;border-bottom:1px solid rgba(201,168,76,0.3);transition:color 0.3s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--silver)'">@volatilmixology</a>
         </div>
         <div class="contact-row">
-          <span>Available</span>
-          <span>Evenings & Weekends</span>
+          <span>Disponibilité</span>
+          <span>Soirs & Week-ends</span>
         </div>
       </div>
     </div>
-    <div class="qr-box reveal">
-      <div class="qr-frame">
-        <!-- QR code pointing to this portfolio page -->
-        <svg class="qr-code" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" id="qrSvg">
-          <!-- QR code will be generated by JS -->
-        </svg>
-      </div>
-      <span class="qr-label">Scan to share this portfolio</span>
     </div>
-  </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
   <span class="footer-brand">Volatil Mixology</span>
-  <span class="footer-copy">© 2026 — Volatil Mixology — All rights reserved</span>
+  <span class="footer-copy">© 2026 — Volatil Mixology — Tous droits réservés</span>
 </footer>
 
 <script>
   // ── GALLERY DATA ──
   const cocktails = [
     { src: 'https://i.imgur.com/placeholder.jpg', label: 'Noir Passion', hint: 'Activated charcoal & passion fruit' },
-    { src: '', label: 'Golden Hour', hint: 'Orange & citrus forward' },
+    { src: '', label: 'L\'Heure Dorée', hint: 'Orange & citrus forward' },
     { src: '', label: 'Midnight', hint: 'Dark espresso & passion fruit' },
     { src: '', label: 'The Manhattan', hint: 'Stirred, spirit-forward' },
-    { src: '', label: 'Blanc Daisy', hint: 'Coupe — lemon twist' },
-    { src: '', label: 'Clouded', hint: 'Soft effervescent coupe' },
+    { src: '', label: 'Blanc Daisy', hint: 'Coupe — zeste de citron' },
+    { src: '', label: 'Clouded', hint: 'Coupe effervescente douce' },
     { src: '', label: 'Amber Overhead', hint: 'Bird\'s eye golden' },
     { src: '', label: 'Sbagliato', hint: 'Campari highball & orange' },
-    { src: '', label: 'Rob Roy', hint: 'Scotch martini glass' },
+    { src: '', label: 'Rob Roy', hint: 'Martini au Scotch glass' },
     { src: '', label: 'Citrus Flute', hint: 'Champagne & orange spiral' },
-    { src: '', label: 'Raspberry Collins', hint: 'Fresh berry & soda' },
-    { src: '', label: 'Whisky Sour', hint: 'Foam & orange peel' },
-    { src: '', label: 'Crystal Coupe', hint: 'Ultra minimal — spotlight' },
-    { src: '', label: 'Honey Martini', hint: 'Golden martini glass' },
+    { src: '', label: 'Raspberry Collins', hint: 'Fruits rouges & soda' },
+    { src: '', label: 'Whisky Sour', hint: 'Mousse & zeste d\'orange' },
+    { src: '', label: 'Crystal Coupe', hint: 'Ultra minimaliste — spotlight' },
+    { src: '', label: 'Honey Martini', hint: 'Martini doré glass' },
     { src: '', label: 'Kir Royale', hint: 'Dark flute — effervescent' },
   ];
 
@@ -1052,20 +1052,20 @@ const imageData = [
 
   const labels = [
     { label: 'Noir Passion', hint: 'Charcoal & passion fruit' },
-    { label: 'Golden Hour', hint: 'Orange citrus forward' },
+    { label: 'L\'Heure Dorée', hint: 'Orange citrus forward' },
     { label: 'Midnight', hint: 'Espresso & passion fruit' },
-    { label: 'The Manhattan', hint: 'Spirit-forward, stirred' },
-    { label: 'Blanc Daisy', hint: 'Coupe — lemon twist' },
-    { label: 'The Clouded', hint: 'Soft effervescent coupe' },
-    { label: 'Amber', hint: "Bird's eye — golden" },
+    { label: 'The Manhattan', hint: 'Spiritueux, remué' },
+    { label: 'Blanc Daisy', hint: 'Coupe — zeste de citron' },
+    { label: 'The Clouded', hint: 'Coupe effervescente douce' },
+    { label: 'Amber', hint: "Vue du dessus — doré" },
     { label: 'Sbagliato', hint: 'Campari & orange highball' },
-    { label: 'Rob Roy', hint: 'Scotch martini' },
-    { label: 'Citrus Flute', hint: 'Orange spiral champagne' },
-    { label: 'Raspberry Collins', hint: 'Fresh berry & soda' },
-    { label: 'Whisky Sour', hint: 'Foam & orange peel' },
-    { label: 'Crystal', hint: 'Ultra minimal — spotlight' },
-    { label: 'Honey Martini', hint: 'Golden martini' },
-    { label: 'Kir Royale', hint: 'Dark effervescent flute' },
+    { label: 'Rob Roy', hint: 'Martini au Scotch' },
+    { label: 'Citrus Flute', hint: 'Champagne spirale orange' },
+    { label: 'Raspberry Collins', hint: 'Fruits rouges & soda' },
+    { label: 'Whisky Sour', hint: 'Mousse & zeste d\'orange' },
+    { label: 'Crystal', hint: 'Ultra minimaliste — spotlight' },
+    { label: 'Honey Martini', hint: 'Martini doré' },
+    { label: 'Kir Royale', hint: 'Flûte effervescente sombre' },
   ];
 
   const grid = document.getElementById('galleryGrid');
@@ -1134,7 +1134,7 @@ const imageData = [
     document.body.style.overflow = 'hidden';
   }
 
-  function closeLightbox() {
+  function fermerLightbox() {
     lightbox.classList.remove('active');
     document.body.style.overflow = '';
   }
@@ -1144,9 +1144,9 @@ const imageData = [
     lightboxImg.src = imageFiles[currentIndex];
   }
 
-  lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) fermerLightbox(); });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'Escape') fermerLightbox();
     if (e.key === 'ArrowRight') lightboxNav(1);
     if (e.key === 'ArrowLeft') lightboxNav(-1);
   });
@@ -1158,10 +1158,8 @@ const imageData = [
   }, { threshold: 0.15 });
   reveals.forEach(r => observer.observe(r));
 
-  // ── SIMPLE QR CODE (pattern art) ──
-  // We draw a decorative QR-like pattern in SVG
-  function drawQR() {
-    const svg = document.getElementById('qrSvg');
+  // QR removed
+  if(false) { const svg = null;
     const size = 200;
     const mod = 21;
     const cell = Math.floor(size / mod);
@@ -1201,7 +1199,6 @@ const imageData = [
     });
     svg.innerHTML = html;
   }
-  drawQR();
 </script>
 </body>
 </html>
